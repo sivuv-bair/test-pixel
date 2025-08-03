@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple HTML Page</title>
+</head>
+<body>
+    <div style="max-width: 300px; margin: 20px auto; padding: 20px; border: 1px solid #ddd; border-radius: 5px; font-family: Arial, sans-serif;">
+    <!-- Facebook Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window,document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+
+    fbq('init', '4403517203057657'); // Replace with your pixel ID
+    fbq('track', 'PageView'); // Fires when form loads
+    </script>
+
+    <noscript>
+        <img height="1" width="1" style="display:none"
+        src="https://www.facebook.com/tr?id=4403517203057657&ev=PageView&noscript=1"/>
+    </noscript>
+    <!-- End Facebook Pixel Code -->
+
+    <h3>Get In Touch</h3>
+    
+    <form id="phoneForm" onsubmit="handleSubmit(event)">
+        <div style="margin-bottom: 15px;">
+            <label for="phone" style="display: block; margin-bottom: 5px;">Phone Number:</label>
+            <input 
+                type="tel" 
+                id="phone" 
+                name="phone" 
+                required 
+                style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 3px; box-sizing: border-box;"
+                placeholder="Enter your phone number"
+            >
+        </div>
+        
+        <button 
+            type="submit" 
+            style="width: 100%; padding: 10px; background-color: #007cba; color: white; border: none; border-radius: 3px; cursor: pointer; font-size: 16px;"
+        >
+            Submit
+        </button>
+    </form>
+
+    <div id="message" style="margin-top: 15px; padding: 10px; display: none; border-radius: 3px;"></div>
+
+    <script>
+        async function handleSubmit(event) {
+            event.preventDefault();
+            
+            const phone = document.getElementById('phone').value;
+            const messageDiv = document.getElementById('message');
+            const submitButton = event.target.querySelector('button[type="submit"]');
+            
+            // Disable submit button
+            submitButton.disabled = true;
+            submitButton.textContent = 'Submitting...';
+            
+            // Fire Facebook Lead event
+            if (typeof fbq !== 'undefined') {
+                fbq('track', 'Lead', {
+                    content_name: 'Phone Number Form',
+                    value: 1.00,
+                    currency: 'USD'
+                });
+            }
+            
+            try {
+                // Send POST request to your service
+                const response = await fetch('YOUR_SERVICE_URL', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        phone: phone,
+                        timestamp: new Date().toISOString(),
+                        source: 'website_form'
+                    })
+                });
+                
+                if (response.ok) {
+                    messageDiv.style.display = 'block';
+                    messageDiv.style.backgroundColor = '#d4edda';
+                    messageDiv.style.color = '#155724';
+                    messageDiv.style.border = '1px solid #c3e6cb';
+                    messageDiv.textContent = 'Thank you! Your phone number has been submitted.';
+                    
+                    // Reset form
+                    document.getElementById('phoneForm').reset();
+                } else {
+                    throw new Error('Server error');
+                }
+                
+            } catch (error) {
+                messageDiv.style.display = 'block';
+                messageDiv.style.backgroundColor = '#f8d7da';
+                messageDiv.style.color = '#721c24';
+                messageDiv.style.border = '1px solid #f5c6cb';
+                messageDiv.textContent = 'Sorry, there was an error. Please try again.';
+            }
+            
+            // Re-enable submit button
+            submitButton.disabled = false;
+            submitButton.textContent = 'Submit';
+        }
+    </script>
+</div>
+    <header>
+        <h1>Welcome to My Simple HTML Page</h1>
+    </header>
+    
+    <main>
+        <section>
+            <h2>About</h2>
+            <p>This is a simple HTML page with basic structure and content.</p>
+        </section>
+        
+        <section>
+            <h2>Features</h2>
+            <ul>
+                <li>Clean HTML structure</li>
+                <li>Semantic elements</li>
+                <li>Responsive viewport meta tag</li>
+            </ul>
+        </section>
+    </main>
+    
+    <footer>
+        <p>&copy; 2024 Simple HTML Page</p>
+    </footer>
+</body>
+</html>
